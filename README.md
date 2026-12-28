@@ -68,7 +68,7 @@ Several other numbers appear elsewhere in the repository and do **not** match `m
 
 - [docs/06-evaluation-report.md](docs/06-evaluation-report.md) reports an earlier `v1.0.2` run on 16 PHL+DC crops (`4,286,501` valid pixels; MedAE `1.63 m`, RMSE `8.26 m`).
 - `GET /api/health` in [backend/depthwizard/main.py](backend/depthwizard/main.py) hardcodes `medae_m: 0.7084`, `rmse_m: 4.4672`, `mae_m: 2.3645`, `pearson_r: 0.8374`, and `sub_2_5m_accuracy: 0.6960`. Those figures are not backed by any committed metrics JSON.
-- [frontend/src/data/default_accuracy_report.json](frontend/src/data/default_accuracy_report.json) and [frontend/src/components/TerrainPerformanceTable.tsx](frontend/src/components/TerrainPerformanceTable.tsx) display `Urban`/`Sparse`/`Hilly`/`Forested` numbers (`3.82`, `3.15`, `5.91`, `6.23`, overall `4.47 m` RMSE) that are unbacked by the committed dataset or evaluation JSON. `docs/06-evaluation-report.md` notes those synthetic terrain classes cannot be derived from GAMUS.
+- [frontend/src/data/default_accuracy_report.json](frontend/src/data/default_accuracy_report.json) and [frontend/src/components/TerrainPerformanceTable.tsx](frontend/src/components/TerrainPerformanceTable.tsx) display `Urban`/`Sparse`/`Hilly`/`Forested` numbers (`3.82`, `3.15`, `5.91`, `6.23`, overall `4.47 m` RMSE) that are unbacked by the committed dataset or evaluation JSON. `docs/06-evaluation-report.md` notes those synthetic terrain classes cannot be supported by the ingested GAMUS dataset.
 - [frontend/src/pages/UploadPage.tsx](frontend/src/pages/UploadPage.tsx) lists a `v1.2.0_urban` (`DA3 ViT-S Urban Specialist`) dropdown option with no committed checkpoint or metrics file.
 
 ## Limitations and hosting notes
