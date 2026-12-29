@@ -24,8 +24,8 @@ export default function SettingsModal(props) {
 
   const isCuda = Boolean(systemStatus?.cuda_available || systemStatus?.environment?.cuda_available);
   const device = systemStatus?.device || systemStatus?.environment?.device_name || (isCuda ? 'CUDA (GPU)' : (systemStatus ? 'CPU' : 'In-Browser Client Engine (Standalone)'));
-  const pythonVer = systemStatus?.environment?.python_version || (systemStatus ? '3.11+' : 'WebAssembly / WebGL (Client)');
-  const weightsReady = systemStatus?.active_checkpoint ? `Loaded (${systemStatus.active_checkpoint})` : (systemStatus ? 'Loaded & Verified (v1.1.0 Multi-City)' : 'GAMUS Geometric Calibration Active');
+  const pythonVer = systemStatus?.environment?.python_version || (systemStatus ? 'Unknown' : 'Browser only');
+  const weightsReady = systemStatus?.active_checkpoint ? `Loaded (${systemStatus.active_checkpoint})` : (systemStatus?.model_version || (systemStatus ? 'Checkpoint unknown' : 'No backend model connected'));
 
   const handleTestAndSave = async () => {
     setTestingStatus('testing');
@@ -41,13 +41,14 @@ export default function SettingsModal(props) {
       }
     } else {
       setTestingStatus('error');
-      setTestMessage(result.error || 'Connection failed. App will use Standalone In-Browser Engine.');
+      setTestMessage(result.error || 'Connection failed. Previous settings retained.');
     }
   };
 
   const handleResetToDefault = () => {
     setApiBase('');
-    setApiUrl('');
+    setApiUrl(getApiBase());
+    onSystemStatusChange?.(null);
     setTestingStatus('idle');
     setTestMessage(null);
   };

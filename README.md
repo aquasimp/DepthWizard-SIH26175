@@ -6,9 +6,13 @@ Built for Smart India Hackathon 2026, problem 26175 (ISRO / Space Applications C
 
 ![DepthWizard terrain viewer](docs/assets/hero.png)
 
-[Model card](docs/02-model-card.md) · [Calibration](docs/03-calibration-math.md) · [CI results](https://github.com/aquasimp/depthwizard/actions/workflows/ci.yml)
+[Explore the sample in 3D](https://depthwizardd.vercel.app/) · [Model card](docs/02-model-card.md) · [Calibration](docs/03-calibration-math.md) · [CI results](https://github.com/aquasimp/depthwizard/actions/workflows/ci.yml)
 
 ## Try a sample
+
+**In the browser**, explore the bundled terrain. The standalone viewer uses brightness and texture to preview uploaded images. Its displayed heights and sample statistics are illustrative. The trained PyTorch model runs on the backend.
+
+**For model inference**, use the local setup below. The Docker viewer connects to its own API through Nginx. Static builds default to browser processing unless you configure a server in Settings or set `VITE_API_BASE_URL` at build time.
 
 Use Python for the weight downloader and Docker Compose for the application. The default Compose file requests a GPU. On a CPU-only machine, use the [native setup](#native-development) below.
 

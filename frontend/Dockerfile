@@ -7,6 +7,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
+ARG VITE_API_BASE_URL=same-origin
 RUN npm run build
 
 # Production Stage

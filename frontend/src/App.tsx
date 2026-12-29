@@ -539,6 +539,11 @@ export function App() {
   const isRunning = pipelineState === 'running';
   const apiBase = getApiBase();
 
+  const backend = apiBase && systemStatus ? systemStatus : null;
+  const engineLabel = backend
+    ? backend.device || (backend.cuda_available ? 'CUDA (GPU)' : 'Backend connected')
+    : 'Browser preview';
+
   // Sub-page renders for standalone deep-dives
   if (currentPage === 'upload') {
     return (
@@ -704,25 +709,25 @@ export function App() {
         <div className="specs-pill-banner">
           <div className="spec-item">
             <span className="spec-dot green" />
-            <span className="spec-label">Model:</span>
-            <strong className="spec-val">Depth Anything 3 (Multi-City Fine-Tuned)</strong>
+            <span className="spec-label">Source:</span>
+            <strong className="spec-val">{backend ? backend.model_version || 'PyTorch backend' : (isSampleBenchmarkLoaded ? 'Bundled sample' : 'Image brightness and texture')}</strong>
           </div>
           <div className="spec-item">
             <Cpu size={14} className="text-slate-500" />
             <span className="spec-label">Active Engine:</span>
             <strong className="spec-val">
-              {systemStatus?.device || (systemStatus?.cuda_available ? 'CUDA (GPU)' : (systemStatus ? 'CPU' : 'In-Browser Surface Engine (Vercel Standalone)'))}
+              {engineLabel}
             </strong>
           </div>
           <div className="spec-item">
             <Layers size={14} className="text-slate-500" />
             <span className="spec-label">Calibration:</span>
-            <strong className="spec-val">4-Tier Scale Engine (SRTM, GCP, RANSAC, Affine)</strong>
+            <strong className="spec-val">{backend ? 'See job metadata' : 'Illustrative heights only'}</strong>
           </div>
           <div className="spec-item">
             <ShieldCheck size={14} className="text-emerald-500" />
             <span className="spec-label">ISRO SIH 2026:</span>
-            <strong className="spec-val">PS #26175 Verified</strong>
+            <strong className="spec-val">PS #26175</strong>
           </div>
         </div>
 
@@ -857,7 +862,7 @@ export function App() {
               <div className="footer-tech-badges">
                 <span className="tech-badge">Depth Anything 3</span>
                 <span className="tech-badge">DINOv2-S Backbone</span>
-                <span className="tech-badge">RTX 4050 CUDA 12.4</span>
+                <span className="tech-badge">GPU support via PyTorch</span>
                 <span className="tech-badge">Surface Normal Flatness</span>
                 <span className="tech-badge">WebGL 3D Heightfield</span>
                 <span className="tech-badge">FastAPI + PyTorch</span>
@@ -869,12 +874,12 @@ export function App() {
             <div className="footer-bottom-left">
               <span>&copy; 2026 DepthWizard Research Team. All rights reserved.</span>
               <span className="footer-divider">•</span>
-              <span>Open-Source ISRO Geo-Spatial Defense &amp; Urban Intelligence</span>
+              <span>Smart India Hackathon 2026 · Problem 26175</span>
             </div>
             <div className="footer-bottom-right">
               <span className="footer-status-indicator">
                 <span className="status-dot-pulse" />
-                <span>NVIDIA RTX 4050 CUDA Online</span>
+                <span>{engineLabel}</span>
               </span>
             </div>
           </div>

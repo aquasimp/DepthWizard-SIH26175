@@ -7,8 +7,6 @@
 
 const STORAGE_KEY = 'depthwizard_api_base';
 
-export const CLOUDFLARE_BACKEND_TUNNEL = 'https://monthly-drilling-brooks-workstation.trycloudflare.com';
-
 export function getApiBase(): string {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -21,6 +19,10 @@ export function getApiBase(): string {
     import.meta.env.VITE_API_BASE_URL ||
     import.meta.env.VITE_API_URL;
 
+  if (envUrl === 'same-origin') {
+    // The container serves the app and proxies /api through Nginx.
+    return window.location.origin;
+  }
   if (envUrl) {
     return String(envUrl).trim().replace(/\/+$/, '');
   }
@@ -30,8 +32,8 @@ export function getApiBase(): string {
     return 'http://127.0.0.1:8000';
   }
 
-  // In deployed production (e.g. Vercel), default to active Cloudflare GPU tunnel
-  return CLOUDFLARE_BACKEND_TUNNEL;
+  // Static builds have no backend unless explicitly configured.
+  return '';
 }
 
 export function setApiBase(url: string): void {
@@ -66,7 +68,8 @@ export async function checkBackendHealth(targetBase?: string): Promise<{
   error?: string;
 }> {
   const base = targetBase !== undefined ? targetBase.trim().replace(/\/+$/, '') : getApiBase();
-  const url = base ? `${base}/api/health` : '/api/health';
+  if (!base) return { ok: false, data: null, error: 'No backend configured' };
+  const url = `${base}/api/health`;
 
   try {
     const controller = new AbortController();
