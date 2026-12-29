@@ -15,8 +15,8 @@ Thank you for your interest in contributing to **DepthWizard**, developed for Sm
 ### Local Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/aquasimp/DepthWizard-SIH26175.git
-cd DepthWizard-SIH26175
+git clone https://github.com/aquasimp/depthwizard.git
+cd depthwizard
 
 # Create Python virtual environment
 python -m venv .venv

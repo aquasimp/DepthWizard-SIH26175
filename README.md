@@ -4,6 +4,10 @@ DepthWizard turns a single aerial or satellite image into a surface you can expl
 
 Built for Smart India Hackathon 2026, problem 26175 (ISRO / Space Applications Centre).
 
+![DepthWizard terrain viewer](docs/assets/hero.png)
+
+[Model card](docs/02-model-card.md) · [Calibration](docs/03-calibration-math.md) · [CI results](https://github.com/aquasimp/depthwizard/actions/workflows/ci.yml)
+
 ## Try a sample
 
 Use Python for the weight downloader and Docker Compose for the application. The default Compose file requests a GPU. On a CPU-only machine, use the [native setup](#native-development) below.
@@ -13,11 +17,18 @@ python models/download_weights.py
 docker compose up --build
 ```
 
-Open the [viewer](http://localhost:8080) and upload the [unreferenced sample](data/samples/sample_plain.png). Then try the [georeferenced sample](data/samples/sample_georeferenced.tif) and inspect the calibration information before comparing heights. The downloader supports a fallback checkpoint, so record which weights it actually loaded when reporting a result.
+Open the [viewer](http://localhost:8080) and upload the [unreferenced sample](data/samples/sample_plain.png). Then try the [georeferenced sample](data/samples/sample_georeferenced.tif) and inspect the calibration information before comparing heights. The downloader can fall back to V2 foundation weights and copy them to the default checkpoint paths. A file named `best.pt` from this setup **does not reproduce the fine-tuned benchmark**. Check the download log and supply the trained checkpoint separately for that comparison.
 
 ## Reading the evaluation
 
-Always name the checkpoint, split and unit. For example, the committed [v1.1.0 evaluation JSON](artifacts/v1.1.0/metrics_v1.1.0.json) identifies a **20-crop test run**. Across its 670,820 valid pixels, `v1_1_0_best` records a median absolute error of **2.23 m** and an RMSE of **5.88 m**. Those values apply to that particular artifact. [Model card](docs/02-model-card.md) · [Calibration methods](docs/03-calibration-math.md)
+The [saved test results](artifacts/v1.1.0/metrics_v1.1.0.json) cover **20 Washington, DC crops** with 670,820 valid pixels. Lower errors are better.
+
+| Model | Median absolute error | RMSE |
+| --- | ---: | ---: |
+| Zero-shot base | 8.10 m | 16.56 m |
+| `v1_1_0_best` | 2.23 m | 5.88 m |
+
+This run has no valid pixels from New York or Philadelphia. It measures performance on the DC sample only. The larger RMSE shows why the median alone can hide substantial errors.
 
 ## Native development
 

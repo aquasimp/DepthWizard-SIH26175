@@ -26,6 +26,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -r backend/requirements-dev.txt
           pip install -e .
 
@@ -39,11 +40,11 @@ jobs:
 
       - name: Download base model weights
         run: |
-          bash models/download_weights.sh
+          python models/download_weights.py
 
       - name: Run backend tests
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
 
   frontend-checks:
     runs-on: ubuntu-latest
@@ -70,7 +71,7 @@ jobs:
       - name: Run frontend tests
         run: |
           cd frontend
-          npm run test:run || npx vitest run
+          npm run test:run
 
       - name: Build frontend
         run: |

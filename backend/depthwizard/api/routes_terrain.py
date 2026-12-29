@@ -5,12 +5,11 @@ from pathlib import Path
 from typing import Any, Dict
 
 import cv2
-from fastapi import APIRouter, Depends, HTTPException, Query, status
 import numpy as np
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from depthwizard.api.routes_jobs import get_job_manager
 from depthwizard.jobs.manager import JobManager
-from depthwizard.utils.logging import logger
 
 router = APIRouter(tags=["terrain"])
 
