@@ -9,7 +9,8 @@ __pycache__
 # Heavy ML & Backend Data
 backend
 models
-data
+# Keep frontend/src/data and frontend/public/data for the bundled sample.
+/data
 jobs
 outputs
 logs
