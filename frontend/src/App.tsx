@@ -63,7 +63,7 @@ export function App() {
   const [selectedMeasurement, setSelectedMeasurement] = useState<any>(null);
   const [resetViewTrigger, setResetViewTrigger] = useState(0);
 
-  // Comprehensive Dark/Light Theme Mode (Default: Cyber Aerospace Dark)
+  // Theme mode (dark default)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('depthwizard_theme');
     if (saved === 'dark' || saved === 'light') return saved;

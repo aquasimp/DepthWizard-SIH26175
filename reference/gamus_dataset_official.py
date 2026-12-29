@@ -1,8 +1,6 @@
-# ==============================================================================
 # Upstream Reference Material: RSI-MMSegmentation / gamus_dataset.py
 # Source URL: https://raw.githubusercontent.com/EarthNets/RSI-MMSegmentation/main/gamus_dataset.py
 # Fetched Date: 2026-09-05 16:32:09 UTC
-# ==============================================================================
 
 import os
 import h5py

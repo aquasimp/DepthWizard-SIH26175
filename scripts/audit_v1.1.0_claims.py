@@ -55,7 +55,7 @@ def run_claim_audit():
         assert wd["encoder_audit"]["bitwise_identical"] is True, "Weight diff audit failed"
         print("Verified bitwise weight audit passed.")
 
-    print("\nSUCCESS: All claims verified against real in-session artifacts.")
+    print("\nSUCCESS: All claims verified against committed artifacts.")
 
 
 if __name__ == "__main__":

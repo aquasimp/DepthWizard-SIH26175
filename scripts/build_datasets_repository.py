@@ -11,9 +11,7 @@ repo_root = Path(__file__).resolve().parent.parent
 
 print(f"Building complete dataset repository at: {target_root}")
 
-# -----------------------------------------------------------------------------
 # 1. PRIMARY BENCHMARK: GAMUS
-# -----------------------------------------------------------------------------
 gamus_dir = target_root / "01_REQUIRED_PRIMARY_BENCHMARK" / "GAMUS"
 gamus_meta_dir = gamus_dir / "metadata"
 gamus_raw_img_dir = gamus_dir / "raw_h5" / "images"
@@ -81,9 +79,7 @@ for split, dst_split in [("train", gamus_npz_train_dir), ("val", gamus_npz_val_d
                     count += 1
         print(f"  Linked {count} {split} .npz crops.")
 
-# -----------------------------------------------------------------------------
 # 2. CALIBRATION & DATUM DEM
-# -----------------------------------------------------------------------------
 calib_dir = target_root / "02_CALIBRATION_AND_DATUM_DEM"
 srtm_dir = calib_dir / "SRTM_GL1_30M"
 cop_dir = calib_dir / "COPERNICUS_GLO30"
@@ -101,9 +97,7 @@ if demo_srtm.exists():
             shutil.copy2(demo_srtm, dst)
     print("Linked demo_srtm.tif to SRTM_GL1_30M.")
 
-# -----------------------------------------------------------------------------
 # 3. EVALUATION SAMPLES & TEST SUITE
-# -----------------------------------------------------------------------------
 eval_dir = target_root / "04_EVALUATION_SAMPLES_AND_TEST_SUITE"
 optical_dir = eval_dir / "optical_samples"
 ref_dir = eval_dir / "reference_validation_rasters"

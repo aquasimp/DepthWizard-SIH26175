@@ -17,8 +17,10 @@ logs
 .cache
 *.pt
 *.pth
-*.tif
-*.tiff
+/artifacts/**/*.tif
+/artifacts/**/*.tiff
+/tests/**/*.tif
+/tests/**/*.tiff
 scripts
 
 # Dependencies & Build Artefacts

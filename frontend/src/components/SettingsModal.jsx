@@ -67,7 +67,7 @@ export default function SettingsModal(props) {
         </div>
 
         <div className="modal-body-scrollable">
-          {/* Section 0: Appearance & Theme Mode (Comprehensive Dark/Light Mode) */}
+          {/* Appearance and theme mode */}
           <div className="settings-section-card">
             <h4 className="settings-section-title">
               <Palette size={16} />
@@ -121,7 +121,7 @@ export default function SettingsModal(props) {
             </div>
           </div>
 
-          {/* Section 1: System & Compute Diagnostics */}
+          {/* System and compute diagnostics */}
           <div className="settings-section-card">
             <h4 className="settings-section-title">
               <Cpu size={16} />
@@ -149,7 +149,7 @@ export default function SettingsModal(props) {
             </div>
           </div>
 
-          {/* Section 2: Visual & Display Preferences */}
+          {/* Display preferences */}
           <div className="settings-section-card">
             <h4 className="settings-section-title">
               <Sliders size={16} />
@@ -176,7 +176,7 @@ export default function SettingsModal(props) {
             </div>
           </div>
 
-          {/* Section 3: API Gateway & Service Health */}
+          {/* API gateway and service health */}
           <div className="settings-section-card">
             <h4 className="settings-section-title">
               <Globe size={16} />

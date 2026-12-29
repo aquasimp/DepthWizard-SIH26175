@@ -36,9 +36,7 @@ import {
 } from 'lucide-react';
 import { TerrainPerformanceTable } from './TerrainPerformanceTable';
 
-// ==========================================
 // 1. BENCHMARK DATASETS ACROSS 35.1M LIDAR PIXELS
-// ==========================================
 
 const MODEL_BENCHMARK_DATA = [
   {
@@ -184,9 +182,7 @@ const CONVERGENCE_DATA = [
   { epoch: 20, totalLoss: 0.28, siLogLoss: 0.22, normalLoss: 0.06 },
 ];
 
-// ==========================================
 // 2. CUSTOM TELEMETRY TOOLTIPS (NO OVERLAPS!)
-// ==========================================
 
 function CustomChartTooltip({ active, payload, label }) {
   if (!active || !payload || !payload.length) return null;
@@ -216,9 +212,7 @@ function CustomChartTooltip({ active, payload, label }) {
   );
 }
 
-// ==========================================
 // 3. MAIN COMPONENT
-// ==========================================
 
 export default function AccuracyEvaluationSection({ API_BASE = '' }) {
   const [evalData, setEvalData] = useState(defaultAccuracyReport);
